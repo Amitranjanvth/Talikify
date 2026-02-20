@@ -60,7 +60,7 @@ const Profilepage = () => {
 
           </form>
 
-          <img src={authUser?.profilePic || assets.logo_icon} alt="" className={`max-w-32 aspect-square mx-10 rounded-full max-sm:mt-10 ${selectedImage && 'rounded-full'}`}/>
+          <img src={authUser?.profilePic || assets.logo_big} alt="" className={`max-w-38 h-40 aspect-square mx-10 rounded-full max-sm:mt-10 ${selectedImage && 'rounded-full'}`}/>
         
       </div>
     </div>

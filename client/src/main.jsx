@@ -7,12 +7,15 @@ import { AuthProvider } from '../context/Authcontext.jsx'
 import { ChatProvider } from '../context/ChatContext.jsx'
 
 
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
     <AuthProvider>
       <ChatProvider>
-       <App />  
+
+          <App />  
+
       </ChatProvider>
     </AuthProvider>
     </BrowserRouter>
