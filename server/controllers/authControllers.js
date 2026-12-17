@@ -32,33 +32,70 @@ export const registerUser = async(req,res) => {
         res.json({success:true, userData: newUser,token, message: "Account created Successfully" })
 
     } catch (error) {
-         return res.json({success: false, message: error.mesage})
+         return res.json({success: false, message: error.message})
     }
 
 }
 
+
 export const loginUser = async(req,res) => {
-    
     try {
-        const {email,password} = req.body
+        const {email,password} = req.body;
+
         if(!email || !password){
-            return res.json({success:false, message: "All fields are required.."})
+            return res.status(400).json({
+                success:false,
+                message:"All fields are required"
+            });
         }
 
-        const userData = await User.findOne({email})
+        const userData = await User.findOne({email});
 
-        const isMatch = await bcrypt.compare(password, userData.password);
-        if (!isMatch) {
-            return res.json({ success: false, message: "Invalid credentials" });
+        // Check user exists
+        if(!userData){
+            return res.status(404).json({
+                success:false,
+                message:"User not found"
+            });
+        }
+
+        // Check password
+        const isMatch = await bcrypt.compare(
+            password,
+            userData.password
+        );
+
+        if(!isMatch){
+            return res.status(401).json({
+                success:false,
+                message:"Invalid credentials"
+            });
         }
 
         const token = generateToken(userData._id);
-        res.json({ success: true, userData, token, message: "Login successful" });
-        
-    } catch (error) {
-        return res.json({success:false, message: error.message})
+
+        return res.status(200).json({
+            success:true,
+            userData: {
+                _id: userData._id,
+                fullName: userData.fullName,
+                email: userData.email,
+                bio: userData.bio,
+                profilePic: userData.profilePic
+            },
+            token,
+            message:"Login successful"
+        });
+
+    } catch(error) {
+        console.log("Login error:", error);
+
+        return res.status(500).json({
+            success:false,
+            message:error.message
+        });
     }
-}
+};
 
 export const checkAuth = async(req,res) => {
     res.json({success:true, user: req.user})
